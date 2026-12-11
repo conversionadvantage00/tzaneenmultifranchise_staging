@@ -1451,7 +1451,18 @@ main{padding-block:0 64px}
   .kx-pill{flex:none}
   .kx-track{height:52%}
   .kx-car{width:84vw}
-  .kx-arrow{display:none}
+  /* phones: small glass arrows beside the car to hint at the swipe */
+  .kx-arrow{top:auto;bottom:calc(84vw * .2);width:34px;height:34px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);color:rgba(5,20,31,.72);box-shadow:0 4px 14px rgba(5,20,31,.10)}
+  .kx-arrow svg{width:15px;height:15px}
+  .kx-arrow.prev{left:8px}.kx-arrow.next{right:8px}
+  .kx-arrow:hover,.kx-arrow:active{background:rgba(255,255,255,.6);color:var(--kia)}
+  /* more room under the car; model name sits with its price */
+  .kx-info{padding-top:38px}
+  .kx-panel{gap:0}
+  .kx-name h3{margin-bottom:0}
+  .kx-deal{margin-top:8px}
+  .kx-specs{border-top:0;margin:0;padding-top:14px}
+  .kx-panel .kx-acts{margin-top:18px}
   .kx-car:not(.on) .kx-flag{font-size:22px}
   .kx-acts .pg-btn{flex:1 1 0;padding-inline:12px;font-size:14px}
   .kx-specs dd{font-size:15px}
@@ -1478,24 +1489,34 @@ main{padding-block:0 64px}
 /* specials sit inside the page gutters with rounded corners, like the other sections */
 .kx-specials{background:transparent;margin:clamp(24px,3vw,44px) var(--gutter) clamp(8px,1.5vw,20px);gap:var(--gap)}
 .kx-sp{border-radius:var(--r-card)}
-/* three or more specials: picture on top, offer below; 3 across on desktop, 2 on tablet, a swipe row on phones */
-.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{min-height:clamp(600px,43vw,700px);background:var(--kia)}
-.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{height:50%;inset:0 0 auto 0}
-.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{background:linear-gradient(180deg,rgba(5,20,31,0) 34%,var(--kia) 50%)}
-.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx{padding:clamp(20px,2.2vw,34px);width:100%}
+/* offer text: one column, bottom left, even spacing */
+.kx-sp-tx{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px}
+.kx-sp-tx h3,.kx-sp-tx > p,.kx-fig,.kx-sp .kx-acts,.kx-terms{margin:0}
+.kx-sp .kx-acts{margin-top:4px}
+/* three or more specials: compact cards, 3 across on desktop, 2 on tablet; offer bottom left over the picture, car to the right */
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{min-height:clamp(310px,22vw,360px);background:var(--kia)}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{inset:0 0 0 auto;width:68%}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{background:linear-gradient(90deg,var(--kia) 0%,var(--kia) 32%,rgba(5,20,31,.78) 46%,rgba(5,20,31,.2) 70%,rgba(5,20,31,0) 100%)}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx{padding:clamp(18px,1.7vw,26px);width:100%;gap:8px}
 .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx h3{font-size:clamp(26px,2.2vw,34px)}
 .kx-specials:has(.kx-sp:nth-child(3)) .kx-fig b{font-size:clamp(28px,2.4vw,38px)}
 .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx > p{font-size:15px}
-.kx-specials:has(.kx-sp:nth-child(3)) .kx-terms{min-height:2.9em}
-@media (min-width:1100px){ .kx-specials:has(.kx-sp:nth-child(3)){grid-template-columns:repeat(3,1fr)} }
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-terms{max-width:30em;min-height:2.9em}
+@media (min-width:1500px){ .kx-specials:has(.kx-sp:nth-child(3)){grid-template-columns:repeat(3,1fr)} }
+@media (max-width:1099px){
+  /* tablets and phones: picture on top and large, short dark panel under it */
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{min-height:0;padding-top:62%}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{width:100%;height:auto;inset:0 0 auto 0;aspect-ratio:1/.78;object-position:var(--fm,50% 50%) !important}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{inset:0 0 auto 0;aspect-ratio:1/.78;background:linear-gradient(180deg,rgba(5,20,31,0) 62%,var(--kia) 100%)}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx{padding:0 18px 18px;gap:7px}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx h3{font-size:26px}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-fig b{font-size:30px}
+}
 @media (max-width:767px){.kx-sp{min-height:420px}.kx-sp .kx-acts{width:100%}.kx-sp .pg-btn{flex:1 1 0;padding-inline:12px;font-size:14px}
   .kx-specials{grid-template-columns:1fr}
   .kx-specials:has(.kx-sp:nth-child(3)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-inline:0;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain}
   .kx-specials:has(.kx-sp:nth-child(3))::-webkit-scrollbar{display:none}
-  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{flex:0 0 88%;scroll-snap-align:start;min-height:540px}
-  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{flex-basis:86%}
-  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{height:50%}
-  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{background:linear-gradient(180deg,rgba(5,20,31,0) 34%,var(--kia) 50%)}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{flex:0 0 86%;scroll-snap-align:start}
 }
 
 /* the full range under the showroom: three groups as Kia groups them, cards three to a row on wide screens */
@@ -2112,72 +2133,78 @@ main{padding-block:0 64px}
           "tag": "Special",
           "line": "Up to R40 000 cashback",
           "image": "site/hero-picanto",
-          "focus": "50% 100%",
+          "focus": "22% 50%",
           "title": "The Kia Picanto",
           "sub": "Cashback on selected models",
           "note": "Up to",
           "headline": "R 40 000",
-          "terms": "*On the 1.2 EX automatic and 1.2 EX+ manual. Ts and Cs apply. E&OE."
+          "terms": "*On the 1.2 EX automatic and 1.2 EX+ manual. Ts and Cs apply. E&OE.",
+          "focusM": "50% 50%"
         },
         {
           "vehicle": "new-kia-tasman",
           "tag": "Special",
           "line": "Up to R100 000 cashback on SX and X-Pro models",
           "image": "site/hero-tasman",
-          "focus": "50% 100%",
+          "focus": "72% 50%",
           "title": "The Kia Tasman",
           "sub": "Cashback on SX and X-Pro models",
           "note": "Up to",
           "headline": "R 100 000",
-          "terms": "*On the 2.2D SX and X-Pro 4WD. Ts and Cs apply. E&OE."
+          "terms": "*On the 2.2D SX and X-Pro 4WD. Ts and Cs apply. E&OE.",
+          "focusM": "50% 50%"
         },
         {
           "vehicle": "new-kia-sonet",
           "tag": "Special",
           "line": "Up to R30 000 cashback",
           "image": "site/hero-sonet",
-          "focus": "52% 50%",
+          "focus": "50% 50%",
           "title": "The Kia Sonet",
           "sub": "Cashback on selected models",
           "note": "Up to",
           "headline": "R 30 000",
-          "terms": "*Depends on the derivative. Ts and Cs apply. E&OE."
+          "terms": "*Depends on the derivative. Ts and Cs apply. E&OE.",
+          "focusM": "52% 50%"
         },
         {
           "vehicle": "new-kia-carnival",
           "tag": "Special",
           "line": "Up to R80 000 cashback",
           "image": "site/hero-carnival",
-          "focus": "50% 50%",
+          "focus": "34% 50%",
           "title": "The Kia Carnival",
           "sub": "Cashback on EX+ and SXL models",
           "note": "Up to",
           "headline": "R 80 000",
-          "terms": "*On the 2.2 CRDi EX+ and SXL. Ts and Cs apply. E&OE."
+          "terms": "*On the 2.2 CRDi EX+ and SXL. Ts and Cs apply. E&OE.",
+          "focusM": "50% 50%"
         },
         {
           "vehicle": "new-kia-k2700",
           "tag": "Special",
           "line": "Up to R20 000 cashback",
           "image": "site/hero-k2700",
-          "focus": "50% 50%",
+          "focus": "18% 50%",
           "title": "The Kia K2700",
           "sub": "Cashback across the K2700 range",
           "note": "Up to",
           "headline": "R 20 000",
-          "terms": "Ts and Cs apply. E&OE."
+          "terms": "Ts and Cs apply. E&OE.",
+          "focusM": "50% 50%"
         },
         {
           "vehicle": "new-kia-k2500",
           "tag": "Special",
           "line": "Up to R20 000 cashback",
           "image": "site/hero-k2500",
-          "focus": "62% 50%",
+          "focus": "60% 50%",
           "title": "The Kia K2500",
           "sub": "Cashback across the K2500 range",
           "note": "Up to",
           "headline": "R 20 000",
-          "terms": "Ts and Cs apply. E&OE."
+          "terms": "Ts and Cs apply. E&OE.",
+          "focusM": "62% 50%"
         }
       ]
     }
@@ -2748,7 +2775,7 @@ addEventListener('DOMContentLoaded', function(){
 
   var spec = (S.specials || []).filter(function(x){ return V[x.vehicle] && x.image; }).map(function(x){
     return '<article class="kx-sp">' +
-      '<img src="' + esc(img(x.image)) + '" srcset="' + esc(MAP[x.image] ? img(x.image) : 'img/m/site/' + x.image + '.webp 900w, img/' + x.image + '.jpg 2000w') + '" sizes="(max-width:767px) 100vw, 50vw" alt="" loading="lazy" style="object-position:' + esc(x.focus || '50% 50%') + '">' +
+      '<img src="' + esc(img(x.image)) + '" srcset="' + esc(MAP[x.image] ? img(x.image) : 'img/m/site/' + x.image + '.webp 900w, img/' + x.image + '.jpg 2000w') + '" sizes="(max-width:767px) 100vw, 50vw" alt="" loading="lazy" style="object-position:' + esc(x.focus || '50% 50%') + ';--fm:' + esc(x.focusM || x.focus || '50% 50%') + '">' +
       '<div class="kx-sp-tx"><span class="kx-tag">' + esc(x.tag || 'Special') + '</span><h3>' + esc(x.title) + '</h3>' + (x.sub ? '<p>' + esc(x.sub) + '</p>' : '') +
         (x.headline ? '<p class="kx-fig"><small>' + esc(x.note || '') + '</small><b class="num">' + esc(x.headline) + '</b></p>' : '') +
         '<div class="kx-acts"><button class="pg-btn pri" data-spot="' + esc(x.vehicle) + '">View offer</button><button class="pg-btn" data-pgform="testdrive">Book a test drive</button></div>' +
