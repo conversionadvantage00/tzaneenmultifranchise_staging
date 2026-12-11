@@ -1458,7 +1458,7 @@ main{padding-block:0 64px}
 }
 
 /* static specials strip: two picture banners side by side (stacked on phones). No carousel, no heading; swapped monthly */
-.kx-specials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:0;background:var(--kia);scroll-margin-top:60px}
+.kx-specials{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:var(--kia);scroll-margin-top:60px}
 .kx-sp{position:relative;min-height:clamp(440px,38vw,620px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;color:#fff}
 .kx-sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .kx-sp:hover img{transform:scale(1.03)}
@@ -1475,7 +1475,24 @@ main{padding-block:0 64px}
 .kx-sp .pg-btn:not(.pri){background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
 .kx-sp .pg-btn:not(.pri):hover{background:#fff;color:var(--kia)}
 .kx-terms{font-size:12px;opacity:.75;margin-top:8px}
-@media (max-width:767px){.kx-sp{min-height:420px}.kx-sp .kx-acts{width:100%}.kx-sp .pg-btn{flex:1 1 0;padding-inline:12px;font-size:14px}}
+/* three or more specials: picture on top, offer below; 3 across on desktop, 2 on tablet, a swipe row on phones */
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{min-height:clamp(600px,43vw,700px);background:var(--kia)}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{height:50%;inset:0 0 auto 0}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{background:linear-gradient(180deg,rgba(5,20,31,0) 34%,var(--kia) 50%)}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx{padding:clamp(20px,2.2vw,34px);width:100%}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx h3{font-size:clamp(26px,2.2vw,34px)}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-fig b{font-size:clamp(28px,2.4vw,38px)}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx > p{font-size:15px}
+.kx-specials:has(.kx-sp:nth-child(3)) .kx-terms{min-height:2.9em}
+@media (min-width:1100px){ .kx-specials:has(.kx-sp:nth-child(3)){grid-template-columns:repeat(3,1fr)} }
+@media (max-width:767px){.kx-sp{min-height:420px}.kx-sp .kx-acts{width:100%}.kx-sp .pg-btn{flex:1 1 0;padding-inline:12px;font-size:14px}
+  .kx-specials{grid-template-columns:1fr}
+  .kx-specials:has(.kx-sp:nth-child(3)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-inline:0 12px;overscroll-behavior-x:contain}
+  .kx-specials:has(.kx-sp:nth-child(3))::-webkit-scrollbar{display:none}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{flex:0 0 88%;scroll-snap-align:start;min-height:540px}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{height:50%}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{background:linear-gradient(180deg,rgba(5,20,31,0) 34%,var(--kia) 50%)}
+}
 
 /* the full range under the showroom: three groups as Kia groups them, cards three to a row on wide screens */
 #kia,#kia-cars,#kia-work{padding-top:var(--sec);scroll-margin-top:60px}
@@ -1659,7 +1676,11 @@ main{padding-block:0 64px}
     "site/showroom-sky": "#91918b",
     "site/svc-parts": "#8b8082",
     "site/svc-finance": "#8a817a",
-    "site/svc-tradein": "#988e8f"
+    "site/svc-tradein": "#988e8f",
+    "site/hero-sonet": "#77766c",
+    "site/hero-carnival": "#848787",
+    "site/hero-k2700": "#80888f",
+    "site/hero-k2500": "#9e9b92"
   },
   "meta": {
     "title": "Tzaneen Multi Franchise | New Kia models, specials, service and finance",
@@ -2109,22 +2130,50 @@ main{padding-block:0 64px}
         {
           "vehicle": "new-kia-sonet",
           "tag": "Special",
-          "line": "Up to R30 000 cashback"
+          "line": "Up to R30 000 cashback",
+          "image": "site/hero-sonet",
+          "focus": "52% 50%",
+          "title": "The Kia Sonet",
+          "sub": "Cashback on selected models",
+          "note": "Up to",
+          "headline": "R 30 000",
+          "terms": "*Depends on the derivative. Ts and Cs apply. E&OE."
         },
         {
           "vehicle": "new-kia-carnival",
           "tag": "Special",
-          "line": "Up to R80 000 cashback"
+          "line": "Up to R80 000 cashback",
+          "image": "site/hero-carnival",
+          "focus": "50% 50%",
+          "title": "The Kia Carnival",
+          "sub": "Cashback on EX+ and SXL models",
+          "note": "Up to",
+          "headline": "R 80 000",
+          "terms": "*On the 2.2 CRDi EX+ and SXL. Ts and Cs apply. E&OE."
         },
         {
           "vehicle": "new-kia-k2700",
           "tag": "Special",
-          "line": "Up to R20 000 cashback"
+          "line": "Up to R20 000 cashback",
+          "image": "site/hero-k2700",
+          "focus": "50% 50%",
+          "title": "The Kia K2700",
+          "sub": "Cashback across the K2700 range",
+          "note": "Up to",
+          "headline": "R 20 000",
+          "terms": "Ts and Cs apply. E&OE."
         },
         {
           "vehicle": "new-kia-k2500",
           "tag": "Special",
-          "line": "Up to R20 000 cashback"
+          "line": "Up to R20 000 cashback",
+          "image": "site/hero-k2500",
+          "focus": "62% 50%",
+          "title": "The Kia K2500",
+          "sub": "Cashback across the K2500 range",
+          "note": "Up to",
+          "headline": "R 20 000",
+          "terms": "Ts and Cs apply. E&OE."
         }
       ]
     }
