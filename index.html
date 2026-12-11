@@ -1430,6 +1430,7 @@ main{padding-block:0 64px}
 .kx-specs dd{margin:4px 0 0;font-size:17px;font-weight:600;color:var(--kia)}
 .kx-specs dd b{display:block;font-family:var(--display);font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.01em;line-height:1.1}
 .kx-specs dd small{display:block;font-size:13px;font-weight:500;color:#6b737b;margin-top:2px}
+.kx-specs dd b .kx-pm{font-size:.55em;font-weight:600;letter-spacing:0;color:#6b737b}
 .kx-note{max-width:1180px;margin:0 auto;padding:12px var(--gutter) clamp(28px,3vw,44px);font-size:12.5px;color:#6b737b}
 @media (max-width:899px){
   .kx-panel{grid-template-columns:1fr;grid-template-areas:"name" "specs" "acts";gap:16px;text-align:center;justify-items:center}
@@ -1782,7 +1783,7 @@ main{padding-block:0 64px}
         "08:30 – 12:00"
       ]
     ],
-    "priceNote": "Kia prices are Kia South Africa’s starting prices per model, incl. VAT, and may change without notice. Ts and Cs apply. E&OE.",
+    "priceNote": "Prices are starting prices per model, incl. VAT, as supplied by the dealership, and may change without notice. Ts and Cs apply. E&OE.",
     "finance": {
       "depositPct": 10,
       "termMonths": 72,
@@ -1799,9 +1800,9 @@ main{padding-block:0 64px}
       ],
       "depositMax": 50,
       "balloonMax": 40,
-      "provider": "",
+      "provider": "the major banks, on application",
       "confirmed": false,
-      "disclaimer": "Monthly payments are estimates for illustration only and do not constitute a quotation as defined in the National Credit Act. Final terms depend on your credit profile and the finance house’s approval."
+      "disclaimer": "Monthly instalments are estimates on the starting price at 12.5% fixed interest, as supplied by the dealership, and do not constitute a quotation as defined in the National Credit Act. The term, deposit, any balloon or final payment and the total cost are confirmed on application. Final terms depend on your credit profile and the finance house’s approval."
     },
     "salesperson": {
       "name": "Tzaneen Multi Franchise sales team",
@@ -1971,7 +1972,11 @@ main{padding-block:0 64px}
           },
           {
             "h": "New Kia prices",
-            "p": "Prices shown for new Kia models are Kia South Africa’s published starting prices, incl. VAT, for the derivative named on each car. Some reflect promotional pricing from Kia South Africa. Ask us for the price of the derivative you want."
+            "p": "Prices shown for new Kia models are starting prices, incl. VAT, for the derivative named on each car, as supplied by the dealership. Ask us for the price of the derivative you want."
+          },
+          {
+            "h": "Monthly instalments",
+            "p": "auto"
           }
         ]
       }
@@ -2075,7 +2080,7 @@ main{padding-block:0 64px}
           "cat": "commercial"
         }
       ],
-      "priceNote": "Starting price incl. VAT, as published by Kia South Africa. Ts and Cs apply. E&OE.",
+      "priceNote": "Estimated monthly instalment on the starting price shown (incl. VAT), at 12.5% fixed interest. Term, deposit and any balloon or final payment confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE.",
       "specials": [
         {
           "vehicle": "new-kia-picanto",
@@ -2173,7 +2178,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Petrol",
       "price": 389995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "suv",
       "images": [
         "cars/kia-seltos-0",
@@ -2184,7 +2189,9 @@ main{padding-block:0 64px}
         "cars/kia-seltos-5",
         "cars/kia-seltos-6"
       ],
-      "dealerNotes": "The Kia Seltos is a compact SUV. Kia South Africa offers it in 7 derivatives (diesel and petrol, manual and automatic): 1.5 LS manual, 1.5 LS CVT, 1.5 LX CVT, 1.5 GT-Line CVT, 1.5 CRDi GT-Line automatic, 1.5 T-GDi GT-Line DCT, 1.5 CRDi X-Line.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Seltos is a compact SUV. Kia South Africa offers it in 7 derivatives (diesel and petrol, manual and automatic): 1.5 LS manual, 1.5 LS CVT, 1.5 LX CVT, 1.5 GT-Line CVT, 1.5 CRDi GT-Line automatic, 1.5 T-GDi GT-Line DCT, 1.5 CRDi X-Line.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 6954.68,
+      "monthlyNote": "Estimated instalment from R6 954.68 per month on the R389 995 starting price (1.5 LS manual), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-tasman",
@@ -2199,7 +2206,7 @@ main{padding-block:0 64px}
       "transmission": "Automatic",
       "fuel": "Diesel",
       "price": 679995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "bakkie",
       "images": [
         "cars/kia-tasman-0",
@@ -2210,7 +2217,9 @@ main{padding-block:0 64px}
         "cars/kia-tasman-5",
         "cars/kia-tasman-6"
       ],
-      "dealerNotes": "The Kia Tasman is a double-cab bakkie. Kia South Africa offers it in 6 derivatives (diesel, automatic): 2.2D LX 2WD automatic, 2.2D LX 2WD automatic colour-coded, 2.2D SX 4WD automatic, 2.2D SX 4WD automatic colour-coded, 2.2D X-Pro 4WD automatic, 2.2D X-Pro 4WD automatic colour-coded.\nThe price shown is Kia South Africa's starting price for the 2.2D LX 2WD automatic, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Tasman is a double-cab bakkie. Kia South Africa offers it in 6 derivatives (diesel, automatic): 2.2D LX 2WD automatic, 2.2D LX 2WD automatic colour-coded, 2.2D SX 4WD automatic, 2.2D SX 4WD automatic colour-coded, 2.2D X-Pro 4WD automatic, 2.2D X-Pro 4WD automatic colour-coded.\nThe price shown is Kia South Africa's starting price for the 2.2D LX 2WD automatic, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 11781.8,
+      "monthlyNote": "Estimated instalment from R11 781.80 per month on the R679 995 starting price (2.2D LX 2WD automatic), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-carens",
@@ -2225,7 +2234,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Petrol",
       "price": 359995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "suv",
       "images": [
         "cars/kia-carens-0",
@@ -2234,7 +2243,9 @@ main{padding-block:0 64px}
         "cars/kia-carens-3",
         "cars/kia-carens-4"
       ],
-      "dealerNotes": "The Kia Carens is a seven-seater MPV. Kia South Africa offers it in 5 derivatives (diesel and petrol, manual and automatic): 1.5 LS manual (petrol), 1.5D LS manual, 1.5D LX automatic, 1.5D EX automatic, 1.5D SX automatic.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual (petrol), incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Carens is a seven-seater MPV. Kia South Africa offers it in 5 derivatives (diesel and petrol, manual and automatic): 1.5 LS manual (petrol), 1.5D LS manual, 1.5D LX automatic, 1.5D EX automatic, 1.5D SX automatic.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual (petrol), incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 6455.33,
+      "monthlyNote": "Estimated instalment from R6 455.33 per month on the R359 995 starting price (1.5 LS manual (petrol)), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-picanto",
@@ -2249,7 +2260,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Petrol",
       "price": 231995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "car",
       "images": [
         "cars/kia-picanto-0",
@@ -2259,7 +2270,9 @@ main{padding-block:0 64px}
         "cars/kia-picanto-4",
         "cars/kia-picanto-5"
       ],
-      "dealerNotes": "The Kia Picanto is a city hatchback. Kia South Africa offers it in 8 derivatives (petrol, manual and automatic): 1.0 LS manual, 1.0 LS automatic, 1.0 LX manual, 1.2 EX automatic, 1.2 EX+ manual, 1.0 LX automatic, 1.2 EX manual, 1.2 EX+ automatic.\nThe price shown is Kia South Africa's starting price for the 1.0 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Picanto is a city hatchback. Kia South Africa offers it in 8 derivatives (petrol, manual and automatic): 1.0 LS manual, 1.0 LS automatic, 1.0 LX manual, 1.2 EX automatic, 1.2 EX+ manual, 1.0 LX automatic, 1.2 EX manual, 1.2 EX+ automatic.\nThe price shown is Kia South Africa's starting price for the 1.0 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 4324.74,
+      "monthlyNote": "Estimated instalment from R4 324.74 per month on the R231 995 starting price (1.0 LS manual), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-pegas",
@@ -2274,7 +2287,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Petrol",
       "price": 292995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "car",
       "images": [
         "cars/kia-pegas-0",
@@ -2284,7 +2297,9 @@ main{padding-block:0 64px}
         "cars/kia-pegas-4",
         "cars/kia-pegas-5"
       ],
-      "dealerNotes": "The Kia Pegas is a compact sedan. Kia South Africa offers it in 4 derivatives (petrol, manual and automatic): 1.4 LX manual, 1.4 EX manual, 1.4 LX automatic, 1.4 EX automatic.\nThe price shown is Kia South Africa's starting price for the 1.4 LX manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Pegas is a compact sedan. Kia South Africa offers it in 4 derivatives (petrol, manual and automatic): 1.4 LX manual, 1.4 EX manual, 1.4 LX automatic, 1.4 EX automatic.\nThe price shown is Kia South Africa's starting price for the 1.4 LX manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 5340.1,
+      "monthlyNote": "Estimated instalment from R5 340.10 per month on the R292 995 starting price (1.4 LX manual), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-sonet",
@@ -2299,7 +2314,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Petrol",
       "price": 269995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "suv",
       "images": [
         "cars/kia-sonet-0",
@@ -2308,7 +2323,9 @@ main{padding-block:0 64px}
         "cars/kia-sonet-3",
         "cars/kia-sonet-4"
       ],
-      "dealerNotes": "The Kia Sonet is a compact SUV. Kia South Africa offers it in 7 derivatives (petrol, manual and automatic): 1.5 LS manual, 1.5 LS+ manual, 1.5 LS CVT, 1.5 LS+ CVT, 1.5 LX CVT, 1.5 EX CVT, 1.5 SX CVT.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Sonet is a compact SUV. Kia South Africa offers it in 7 derivatives (petrol, manual and automatic): 1.5 LS manual, 1.5 LS+ manual, 1.5 LS CVT, 1.5 LS+ CVT, 1.5 LX CVT, 1.5 EX CVT, 1.5 SX CVT.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 4957.28,
+      "monthlyNote": "Estimated instalment from R4 957.28 per month on the R269 995 starting price (1.5 LS manual), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-sportage",
@@ -2323,7 +2340,7 @@ main{padding-block:0 64px}
       "transmission": "Automatic (DCT)",
       "fuel": "Diesel",
       "price": 662995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "suv",
       "images": [
         "cars/kia-sportage-0",
@@ -2333,7 +2350,9 @@ main{padding-block:0 64px}
         "cars/kia-sportage-4",
         "cars/kia-sportage-5"
       ],
-      "dealerNotes": "The Kia Sportage is a midsize SUV. Kia South Africa offers it in 6 derivatives (diesel and petrol, automatic): 2WD 1.6D LX, 2WD 1.6D EX, 2WD 1.6 T-GDi GT-Line, 2WD 1.6 T-GDi GT-Line Plus, 2WD 1.6D GT-Line Plus, 2WD 1.6 T-GDi GT-Line S.\nThe price shown is Kia South Africa's starting price for the 2WD 1.6D LX, incl. VAT.\nWarranty: 5-year / Unlimited kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Sportage is a midsize SUV. Kia South Africa offers it in 6 derivatives (diesel and petrol, automatic): 2WD 1.6D LX, 2WD 1.6D EX, 2WD 1.6 T-GDi GT-Line, 2WD 1.6 T-GDi GT-Line Plus, 2WD 1.6D GT-Line Plus, 2WD 1.6 T-GDi GT-Line S.\nThe price shown is Kia South Africa's starting price for the 2WD 1.6D LX, incl. VAT.\nWarranty: 5-year / Unlimited kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 11498.83,
+      "monthlyNote": "Estimated instalment from R11 498.83 per month on the R662 995 starting price (2WD 1.6D LX), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-sorento",
@@ -2347,8 +2366,8 @@ main{padding-block:0 64px}
       "extra": "Starting price, incl. VAT.",
       "transmission": "Automatic (DCT)",
       "fuel": "Diesel",
-      "price": 999995,
-      "priceMode": "cash",
+      "price": 992995,
+      "priceMode": "fixed",
       "bodyType": "suv",
       "images": [
         "cars/kia-sorento-0",
@@ -2358,7 +2377,9 @@ main{padding-block:0 64px}
         "cars/kia-sorento-4",
         "cars/kia-sorento-5"
       ],
-      "dealerNotes": "The Kia Sorento is a seven-seater SUV. Kia South Africa offers it in 3 derivatives (diesel, automatic): 2.2 CRDi EX+ DCT 7-seater, 2.2 CRDi SX AWD DCT 7-seater, 2.2 CRDi SXL AWD DCT 7-seater.\nThe price shown is Kia South Africa's starting price for the 2.2 CRDi EX+ DCT 7-seater, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Sorento is a seven-seater SUV. Kia South Africa offers it in 3 derivatives (diesel, automatic): 2.2 CRDi EX+ DCT 7-seater, 2.2 CRDi SX AWD DCT 7-seater, 2.2 CRDi SXL AWD DCT 7-seater.\nThe price shown is the dealership's starting price for the 2.2 CRDi EX+ DCT 7-seater, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 16991.75,
+      "monthlyNote": "Estimated instalment from R16 991.75 per month on the R992 995 starting price (2.2 CRDi EX+ DCT 7-seater), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-carnival",
@@ -2373,7 +2394,7 @@ main{padding-block:0 64px}
       "transmission": "Automatic",
       "fuel": "Diesel",
       "price": 969995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "suv",
       "images": [
         "cars/kia-carnival-0",
@@ -2383,7 +2404,9 @@ main{padding-block:0 64px}
         "cars/kia-carnival-4",
         "cars/kia-carnival-5"
       ],
-      "dealerNotes": "The Kia Carnival is a people mover. Kia South Africa offers it in 2 derivatives (diesel, automatic): 2.2 CRDi EX automatic 8-seater, 2.2 CRDi SXL automatic 7-seater.\nThe price shown is Kia South Africa's starting price for the 2.2 CRDi EX automatic 8-seater, incl. VAT.\nWarranty: 5-year / Unlimited Kilometer.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Carnival is a people mover. Kia South Africa offers it in 2 derivatives (diesel, automatic): 2.2 CRDi EX automatic 8-seater, 2.2 CRDi SXL automatic 7-seater.\nThe price shown is Kia South Africa's starting price for the 2.2 CRDi EX automatic 8-seater, incl. VAT.\nWarranty: 5-year / Unlimited Kilometer.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 16608.91,
+      "monthlyNote": "Estimated instalment from R16 608.91 per month on the R969 995 starting price (2.2 CRDi EX automatic 8-seater), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-k2700",
@@ -2398,7 +2421,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Diesel",
       "price": 356995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "commercial",
       "images": [
         "cars/kia-k2700-0",
@@ -2408,7 +2431,9 @@ main{padding-block:0 64px}
         "cars/kia-k2700-4",
         "cars/kia-k2700-5"
       ],
-      "dealerNotes": "The Kia K2700 is a light truck. Kia South Africa offers it in 4 derivatives (diesel, manual): Chassis cab, Workhorse, Workhorse with aircon, Workhorse tipper.\nThe price shown is Kia South Africa's starting price for the Chassis cab, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia K2700 is a light truck. Kia South Africa offers it in 4 derivatives (diesel, manual): Chassis cab, Workhorse, Workhorse with aircon, Workhorse tipper.\nThe price shown is Kia South Africa's starting price for the Chassis cab, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 6405.39,
+      "monthlyNote": "Estimated instalment from R6 405.39 per month on the R356 995 starting price (Chassis cab), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-k2500",
@@ -2423,7 +2448,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Diesel",
       "price": 404995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "commercial",
       "images": [
         "cars/kia-k2500-0",
@@ -2433,7 +2458,9 @@ main{padding-block:0 64px}
         "cars/kia-k2500-4",
         "cars/kia-k2500-5"
       ],
-      "dealerNotes": "The Kia K2500 is a light truck. Kia South Africa offers it in 3 derivatives (diesel, manual): Workhorse dropside, Workhorse dropside with aircon, Workhorse tipper.\nThe price shown is Kia South Africa's starting price for the Workhorse dropside, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia K2500 is a light truck. Kia South Africa offers it in 3 derivatives (diesel, manual): Workhorse dropside, Workhorse dropside with aircon, Workhorse tipper.\nThe price shown is Kia South Africa's starting price for the Workhorse dropside, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 7204.36,
+      "monthlyNote": "Estimated instalment from R7 204.36 per month on the R404 995 starting price (Workhorse dropside), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-picanto-panel-van",
@@ -2448,7 +2475,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Petrol",
       "price": 249995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "commercial",
       "images": [
         "cars/kia-picanto-panel-van-0",
@@ -2458,7 +2485,9 @@ main{padding-block:0 64px}
         "cars/kia-picanto-panel-van-4",
         "cars/kia-picanto-panel-van-5"
       ],
-      "dealerNotes": "The Kia Picanto Panel Van is a two-seater panel van. Kia South Africa offers it in 2 derivatives (petrol, manual and automatic): 1.0 LS manual, 1.0 LS automatic.\nThe price shown is Kia South Africa's starting price for the 1.0 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Picanto Panel Van is a two-seater panel van. Kia South Africa offers it in 2 derivatives (petrol, manual and automatic): 1.0 LS manual, 1.0 LS automatic.\nThe price shown is Kia South Africa's starting price for the 1.0 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 4624.35,
+      "monthlyNote": "Estimated instalment from R4 624.35 per month on the R249 995 starting price (1.0 LS manual), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     },
     {
       "id": "new-kia-sonet-panel-van",
@@ -2473,7 +2502,7 @@ main{padding-block:0 64px}
       "transmission": "Manual",
       "fuel": "Petrol",
       "price": 284995,
-      "priceMode": "cash",
+      "priceMode": "fixed",
       "bodyType": "commercial",
       "images": [
         "cars/kia-sonet-panel-van-0",
@@ -2483,7 +2512,9 @@ main{padding-block:0 64px}
         "cars/kia-sonet-panel-van-4",
         "cars/kia-sonet-panel-van-5"
       ],
-      "dealerNotes": "The Kia Sonet Panel Van is a two-seater panel van. Kia South Africa offers it in 2 derivatives (petrol, manual and automatic): 1.5 LS manual, 1.5 LS CVT.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance."
+      "dealerNotes": "The Kia Sonet Panel Van is a two-seater panel van. Kia South Africa offers it in 2 derivatives (petrol, manual and automatic): 1.5 LS manual, 1.5 LS CVT.\nThe price shown is Kia South Africa's starting price for the 1.5 LS manual, incl. VAT.\nWarranty: 5-year/Unlimited Kilometre warranty.\nAsk us for the price of the derivative you want, colours, availability and finance.",
+      "monthlyFixed": 5206.94,
+      "monthlyNote": "Estimated instalment from R5 206.94 per month on the R284 995 starting price (1.5 LS manual), at 12.5% fixed interest, as supplied by the dealership. The term, deposit and any balloon or final payment are confirmed on application. Subject to finance approval. Ts and Cs apply. E&OE."
     }
   ]
 }
@@ -2613,6 +2644,7 @@ addEventListener('DOMContentLoaded', function(){
   var MAP = window.__CA_IMGMAP || {};
   var img = function(k, ext){ return MAP[k] || ('img/' + k + (ext || '.jpg')); };
   var rand = function(n){ return 'R\u00a0' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var rand2 = function(n){ var p = Number(n).toFixed(2).split('.'); return 'R\u00a0' + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + p[1]; };
   var items = S.items.filter(function(it){ return V[it.vehicle]; });
   var SP = {}; (S.specials || []).forEach(function(x){ if (V[x.vehicle]) SP[x.vehicle] = x; });
   var model = function(v){ return String(v.title).replace(/^Kia\s+/, ''); };
@@ -2627,7 +2659,9 @@ addEventListener('DOMContentLoaded', function(){
       '<div class="kx-name"><small>' + esc((v.year ? v.year + ' ' : '') + (S.brand || v.make)) + '</small><h3>' + esc(it.label || model(v)) + '</h3>' +
         (sp ? '<p class="kx-deal"><span class="kx-tag">' + esc(sp.tag || 'Special') + '</span>' + esc(sp.line) + '</p>' : '') + '</div>' +
       '<dl class="kx-specs">' +
-        '<div><dt>Starting at</dt><dd><b class="num">' + (v.price ? rand(v.price) + '*' : 'Price on request') + '</b><small>' + esc(v.sub) + ', incl. VAT</small></dd></div>' +
+        (v.priceMode === 'fixed' && v.monthlyFixed
+          ? '<div><dt>From</dt><dd><b class="num">' + rand2(v.monthlyFixed) + ' <span class="kx-pm">pm*</span></b><small>Starting price ' + rand(v.price) + ', ' + esc(v.sub) + ', incl. VAT</small></dd></div>'
+          : '<div><dt>Starting at</dt><dd><b class="num">' + (v.price ? rand(v.price) + '*' : 'Price on request') + '</b><small>' + esc(v.sub) + ', incl. VAT</small></dd></div>') +
         (v.fuel ? '<div><dt>Fuel</dt><dd>' + esc(v.fuel) + '</dd></div>' : '') +
         (v.transmission ? '<div><dt>Gearbox</dt><dd>' + esc(v.transmission) + '</dd></div>' : '') +
         (S.warranty ? '<div><dt>Warranty</dt><dd>' + esc(S.warranty) + '</dd></div>' : '') +
