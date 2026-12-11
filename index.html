@@ -1383,7 +1383,7 @@ main{padding-block:0 64px}
 
 /* ---------- third build, 4 Dec 2026: Kia showroom banner (markup from the tmf-showroom add-on script) ---------- */
 :root{--kia:#05141f;--sec:clamp(80px,8.5vw,150px)}
-.kx{background:#fff;position:relative;z-index:0;isolation:isolate;overflow:hidden;scroll-margin-top:0}   /* own layer: keeps the showroom under the header so the menu is clickable at the top of the page */
+.kx{background:var(--bg);position:relative;z-index:0;isolation:isolate;overflow:hidden;scroll-margin-top:0}   /* own layer: keeps the showroom under the header so the menu is clickable at the top of the page */
 .kx-stage{position:relative;height:clamp(540px,42vw,700px);touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:0}
 .kx-sky{position:absolute;left:0;right:0;top:0;height:78%;background:var(--kia) center 62%/cover no-repeat}
 .kx-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,31,.92) 0%,rgba(5,20,31,.6) 26%,rgba(5,20,31,.18) 52%,rgba(5,20,31,0) 72%)}
