@@ -1399,6 +1399,10 @@ main{padding-block:0 64px}
 .kx.still .kx-car{transition:none}
 .kx-car img{display:block;width:100%;height:auto;pointer-events:none;}
 .kx-car.on{cursor:zoom-in}
+/* cars either side of the chosen one are softly out of focus; they sharpen as they come to the front */
+.kx-car:not(.on) img{filter:blur(2px)}
+.kx.ready .kx-car img{transition:filter .6s ease}
+.kx.still .kx-car img{transition:none}
 .kx-car:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
 .kx-flag{position:absolute;top:6%;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em;opacity:0;transition:opacity .3s}
 .kx-car:not(.on) .kx-flag{opacity:1;font-size:30px;padding:10px 26px}
@@ -1464,6 +1468,7 @@ main{padding-block:0 64px}
   .kx-specs{border-top:0;margin:0;padding-top:14px}
   .kx-panel .kx-acts{margin-top:18px}
   .kx-car:not(.on) .kx-flag{font-size:22px}
+  .kx-car:not(.on) img{filter:blur(3px)}
   .kx-acts .pg-btn{flex:1 1 0;padding-inline:12px;font-size:14px}
   .kx-specs dd{font-size:15px}
 }
