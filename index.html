@@ -1383,7 +1383,7 @@ main{padding-block:0 64px}
 
 /* ---------- third build, 4 Dec 2026: Kia showroom banner (markup from the tmf-showroom add-on script) ---------- */
 :root{--kia:#05141f;--sec:clamp(80px,8.5vw,150px)}
-.kx{background:#fff;position:relative;z-index:0;isolation:isolate;overflow:hidden;scroll-margin-top:0}   /* own layer: keeps the showroom under the header so the menu is clickable at the top of the page */
+.kx{background:var(--bg);position:relative;z-index:0;isolation:isolate;overflow:hidden;scroll-margin-top:0}   /* own layer: keeps the showroom under the header so the menu is clickable at the top of the page */
 .kx-stage{position:relative;height:clamp(540px,42vw,700px);touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:0}
 .kx-sky{position:absolute;left:0;right:0;top:0;height:78%;background:var(--kia) center 62%/cover no-repeat}
 .kx-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,31,.92) 0%,rgba(5,20,31,.6) 26%,rgba(5,20,31,.18) 52%,rgba(5,20,31,0) 72%)}
@@ -1475,6 +1475,9 @@ main{padding-block:0 64px}
 .kx-sp .pg-btn:not(.pri){background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
 .kx-sp .pg-btn:not(.pri):hover{background:#fff;color:var(--kia)}
 .kx-terms{font-size:12px;opacity:.75;margin-top:8px}
+/* specials sit inside the page gutters with rounded corners, like the other sections */
+.kx-specials{background:transparent;margin:clamp(24px,3vw,44px) var(--gutter) clamp(8px,1.5vw,20px);gap:var(--gap)}
+.kx-sp{border-radius:var(--r-card)}
 /* three or more specials: picture on top, offer below; 3 across on desktop, 2 on tablet, a swipe row on phones */
 .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{min-height:clamp(600px,43vw,700px);background:var(--kia)}
 .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{height:50%;inset:0 0 auto 0}
@@ -1487,9 +1490,10 @@ main{padding-block:0 64px}
 @media (min-width:1100px){ .kx-specials:has(.kx-sp:nth-child(3)){grid-template-columns:repeat(3,1fr)} }
 @media (max-width:767px){.kx-sp{min-height:420px}.kx-sp .kx-acts{width:100%}.kx-sp .pg-btn{flex:1 1 0;padding-inline:12px;font-size:14px}
   .kx-specials{grid-template-columns:1fr}
-  .kx-specials:has(.kx-sp:nth-child(3)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-inline:0 12px;overscroll-behavior-x:contain}
+  .kx-specials:has(.kx-sp:nth-child(3)){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-inline:0;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain}
   .kx-specials:has(.kx-sp:nth-child(3))::-webkit-scrollbar{display:none}
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{flex:0 0 88%;scroll-snap-align:start;min-height:540px}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{flex-basis:86%}
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{height:50%}
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{background:linear-gradient(180deg,rgba(5,20,31,0) 34%,var(--kia) 50%)}
 }
