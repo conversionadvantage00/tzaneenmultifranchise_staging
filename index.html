@@ -2939,6 +2939,29 @@ addEventListener('DOMContentLoaded', function(){
   };
 })();
 </script>
+<script id="tmf-wording">
+/* ================= client add-on: Tzaneen Multi Franchise, softer wording (per build; not part of the base) =================
+   14 Dec 2026 (Jean). Two lines of template wording promise more than the dealership has confirmed: the finance terms are
+   estimates until the client confirms them, and no reply time has been agreed. This swaps the text when a car page or form
+   is drawn. Remove an entry here once the client confirms the firmer wording. Nothing in the base is changed. */
+(function(){
+  var SWAP = {
+    'This is a fixed dealer finance offer.': 'An estimated instalment to help you plan. Your final terms are confirmed on application.',
+    'Your details go straight to our sales team. We reply within one business hour during trading hours.': 'Your details go straight to our sales team, and we will get back to you as soon as we can during trading hours.'
+  };
+  var busy = false;
+  function run(){
+    busy = false;
+    var ps = document.querySelectorAll('p.lead');
+    for (var i = 0; i < ps.length; i++){ var t = ps[i].textContent.trim(); if (SWAP[t]) ps[i].textContent = SWAP[t]; }
+  }
+  function queue(){ if (!busy){ busy = true; (window.requestAnimationFrame || setTimeout)(run); } }
+  document.addEventListener('DOMContentLoaded', function(){
+    run();
+    if (window.MutationObserver) new MutationObserver(queue).observe(document.body, {childList: true, subtree: true});
+  });
+})();
+</script>
 <script>
 (function(){
 "use strict";
