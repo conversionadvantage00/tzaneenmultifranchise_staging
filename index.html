@@ -13,15 +13,15 @@
 <meta property="og:title" content="Tzaneen Multi Franchise | New Kia models, specials, service and finance">
 <meta property="og:description" content="New Kia models at Kia South Africa prices, monthly specials, test drives, service, parts and finance at Tzaneen Multi Franchise, 19 Skirving Street, Tzaneen.">
 <meta property="og:url" content="https://conversionadvantage00.github.io/tzaneenmultifranchise_staging/">
-<meta property="og:image" content="https://conversionadvantage00.github.io/tzaneenmultifranchise_staging/img/meta/social.jpg">
+<meta property="og:image" content="https://conversionadvantage00.github.io/tzaneenmultifranchise_staging/img/meta/share-seltos.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Kia Seltos in front of a mountain backdrop">
+<meta property="og:image:alt" content="A red Kia Seltos parked at the beach at sunset">
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tzaneen Multi Franchise | New Kia models, specials, service and finance">
 <meta name="twitter:description" content="New Kia models at Kia South Africa prices, monthly specials, test drives, service, parts and finance at Tzaneen Multi Franchise, 19 Skirving Street, Tzaneen.">
-<meta name="twitter:image" content="https://conversionadvantage00.github.io/tzaneenmultifranchise_staging/img/meta/social.jpg">
+<meta name="twitter:image" content="https://conversionadvantage00.github.io/tzaneenmultifranchise_staging/img/meta/share-seltos.jpg">
 <link rel="preload" href="img/fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin="">
 </head><body>
 <style>
@@ -1344,10 +1344,10 @@ main{padding-block:0 64px}
 /* ================= end base additions ================= */
 
 /* ================= client theme: Tzaneen Multi Franchise (per build; not part of the base) =================
-   4 Dec 2026 (third build, Kia only). A neutral dealer-group look that will carry more brands later (warm off-white
+   4 Dec 2026 (third build, Kia only). A neutral dealer-group look that will carry more brands later (cool light-grey
    page, deep ink, one teal accent, sentence-case Archivo headings, round cards and pill buttons); the Kia showroom
    at the top keeps Kia's own look (Kia navy, white, grey pills). When a second brand arrives it gets its own showroom block. */
-:root{--bg:#f6f5f1;--photo:#ffffff;--surface:#ffffff;--ink:#0b1a20;--deep:#0b1a20;--accent:#0f8a7c;--accent-soft:color-mix(in srgb,var(--accent) 9%,#ffffff);
+:root{--bg:#f4f5f7;--photo:#ffffff;--surface:#ffffff;--ink:#05141f;--deep:#05141f;--accent:#05141f;--accent-soft:color-mix(in srgb,var(--accent) 9%,#ffffff);
   --hero-panel:#0b1a20;--banner:#0b1a20;--r-card:18px;--r-ctl:14px}
 .eyb{display:none!important}
 .stock-head h2,.pg-head h2,.pg-about h2,.pg-visit h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em;color:var(--deep)}
@@ -1378,15 +1378,15 @@ main{padding-block:0 64px}
 .pg-svc-grid.photo article{border-radius:var(--r-card)}
 .bg-tile{border-radius:var(--r-card)}
 .bg-logo b{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;color:var(--deep)}
-.foot{background:#eceae4}
+.foot{background:#e9ebee}
 
 
 /* ---------- team tiles, 14 Dec 2026 (markup from the tmf-team add-on script) ---------- */
 .tmt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:clamp(18px,2vw,28px) var(--gutter) 0}
-.tmt-tile{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-card);min-height:clamp(340px,27vw,420px);display:flex;align-items:flex-end;background:var(--kia);color:#fff}
-.tmt-tile img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
-.tmt-tile:hover img{transform:scale(1.05)}
-.tmt-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,20,31,0) 28%,rgba(5,20,31,.72) 60%,rgba(5,20,31,.96) 100%)}
+/* 14 Dec 2026 (Jean): picture on top, shown whole (4:3), text on the dark panel under it, so the photos no longer get cropped to a sliver */
+.tmt-tile{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-card);padding-top:calc(75% - 34px);display:flex;align-items:flex-start;background:var(--kia);color:#fff}
+.tmt-tile img{position:absolute;inset:0 0 auto 0;z-index:-2;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.tmt-tile::before{content:"";position:absolute;inset:0 0 auto 0;aspect-ratio:4/3;z-index:-1;background:linear-gradient(180deg,rgba(5,20,31,0) 66%,rgba(5,20,31,.7) 88%,var(--kia) 99%);box-shadow:0 3px 0 var(--kia)}
 .tmt-tx{padding:clamp(18px,1.7vw,26px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
 .tmt-tx h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;font-size:clamp(24px,2vw,30px);margin:0;color:#fff}
 .tmt-tx p{margin:0}
@@ -1402,9 +1402,8 @@ main{padding-block:0 64px}
 @media (max-width:767px){
   .tmt-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-inline:0;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain}
   .tmt-grid::-webkit-scrollbar{display:none}
-  .tmt-tile{flex:0 0 80%;scroll-snap-align:start;min-height:380px}
+  .tmt-tile{flex:0 0 80%;scroll-snap-align:start}
 }
-@media (prefers-reduced-motion:reduce){.tmt-tile img{transition:none}.tmt-tile:hover img{transform:none}}
 /* ---------- third build, 4 Dec 2026: Kia showroom banner (markup from the tmf-showroom add-on script) ---------- */
 :root{--kia:#05141f;--sec:clamp(80px,8.5vw,150px)}
 .kx{background:var(--bg);position:relative;z-index:0;isolation:isolate;overflow:hidden;scroll-margin-top:0}   /* own layer: keeps the showroom under the header so the menu is clickable at the top of the page */
@@ -1424,7 +1423,7 @@ main{padding-block:0 64px}
 .kx-car img{display:block;width:100%;height:auto;pointer-events:none;}
 .kx-car.on{cursor:zoom-in}
 /* cars either side of the chosen one are softly out of focus; they sharpen as they come to the front */
-.kx-car:not(.on) img{filter:blur(2px)}
+.kx-car:not(.on) img{filter:brightness(.75)}
 .kx.ready .kx-car img{transition:filter .6s ease}
 .kx.still .kx-car img{transition:none}
 .kx-car:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
@@ -1492,7 +1491,6 @@ main{padding-block:0 64px}
   .kx-specs{border-top:0;margin:0;padding-top:14px}
   .kx-panel .kx-acts{margin-top:18px}
   .kx-car:not(.on) .kx-flag{font-size:22px}
-  .kx-car:not(.on) img{filter:blur(3px)}
   .kx-acts .pg-btn{flex:1 1 0;padding-inline:12px;font-size:14px}
   .kx-specs dd{font-size:15px}
 }
@@ -1501,7 +1499,7 @@ main{padding-block:0 64px}
 .kx-specials{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:var(--kia);scroll-margin-top:60px}
 .kx-sp{position:relative;min-height:clamp(440px,38vw,620px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;color:#fff}
 .kx-sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.kx-sp:hover img{transform:scale(1.03)}
+@media (hover:hover) and (pointer:fine){.kx-sp:hover img{transform:scale(1.03)}}
 .kx-sp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,20,31,0) 30%,rgba(5,20,31,.6) 62%,rgba(5,20,31,.92) 100%)}
 .kx-sp-tx{padding:clamp(24px,3.4vw,48px);display:grid;justify-items:start;align-content:end;gap:6px;max-width:640px}
 .kx-sp-tx h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(30px,3vw,46px);line-height:1.02;margin-top:6px}
@@ -1514,6 +1512,14 @@ main{padding-block:0 64px}
 .kx-sp .pg-btn.pri:hover{background:#fff;border-color:#fff;color:var(--kia)}
 .kx-sp .pg-btn:not(.pri){background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
 .kx-sp .pg-btn:not(.pri):hover{background:#fff;color:var(--kia)}
+/* 14 Dec 2026 (Jean): Kia tone. No colour accent: Kia midnight (#05141f), white and cool greys only. On dark panels the
+   main button and the tag turn white so they still stand out; dark buttons lighten slightly on hover. */
+.pg-btn.pri:hover,.btn.pri:hover,.head-cta:hover,.kx .pg-btn.pri:hover{background:#23323d;border-color:#23323d;color:#fff}
+.site-nav a:hover{color:inherit;opacity:.68}
+.kx-sp .pg-btn.pri,.tmt-tx .pg-btn.pri,.pg-story .pg-btn.pri{background:#fff;border-color:#fff;color:var(--kia)}
+.kx-sp .pg-btn.pri:hover,.tmt-tx .pg-btn.pri:hover,.pg-story .pg-btn.pri:hover{background:transparent;border-color:#fff;color:#fff}
+.kx-sp .pg-btn:not(.pri):hover{background:rgba(255,255,255,.14);color:#fff}
+.kx-sp .kx-tag{background:#fff;color:var(--kia)}
 .kx-terms{font-size:12px;opacity:.75;margin-top:8px}
 /* specials sit inside the page gutters with rounded corners, like the other sections */
 .kx-specials{background:transparent;margin:clamp(24px,3vw,44px) var(--gutter) clamp(8px,1.5vw,20px);gap:var(--gap)}
@@ -1536,7 +1542,8 @@ main{padding-block:0 64px}
   /* tablets and phones: picture on top and large, short dark panel under it */
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp{min-height:0;padding-top:62%}
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{width:100%;height:auto;inset:0 0 auto 0;aspect-ratio:1/.78;object-position:var(--fm,50% 50%) !important}
-  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{inset:0 0 auto 0;aspect-ratio:1/.78;background:linear-gradient(180deg,rgba(5,20,31,0) 62%,var(--kia) 100%)}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp img{transform:none !important}
+  .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp::before{inset:0 0 auto 0;aspect-ratio:1/.78;background:linear-gradient(180deg,rgba(5,20,31,0) 62%,var(--kia) 98%);box-shadow:0 3px 0 var(--kia)}
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx{padding:0 18px 18px;gap:7px}
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-sp-tx h3{font-size:26px}
   .kx-specials:has(.kx-sp:nth-child(3)) .kx-fig b{font-size:30px}
@@ -1734,7 +1741,10 @@ main{padding-block:0 64px}
     "site/hero-sonet": "#77766c",
     "site/hero-carnival": "#848787",
     "site/hero-k2700": "#80888f",
-    "site/hero-k2500": "#9e9b92"
+    "site/hero-k2500": "#9e9b92",
+    "site/team-new": "#696263",
+    "site/team-used": "#0c0c0c",
+    "site/team-finance": "#4c4c4b"
   },
   "meta": {
     "title": "Tzaneen Multi Franchise | New Kia models, specials, service and finance",
@@ -1743,10 +1753,10 @@ main{padding-block:0 64px}
     "showChecks": false,
     "description": "New Kia models at Kia South Africa prices, monthly specials, test drives, service, parts and finance at Tzaneen Multi Franchise, 19 Skirving Street, Tzaneen.",
     "url": "https://conversionadvantage00.github.io/tzaneenmultifranchise_staging/",
-    "shareImage": "meta/social"
+    "shareImage": "meta/share-seltos"
   },
   "theme": {
-    "accent": "#0f8a7c",
+    "accent": "#05141f",
     "mode": "light",
     "toggle": false,
     "confirmed": false
@@ -1774,14 +1784,14 @@ main{padding-block:0 64px}
       "plural": "models"
     },
     "forms": {
-      "_help": "Form handler IDs per lead group (sales, finance, tradein, service, parts, general). Empty until Jean names the handler: forms show the \"call or WhatsApp us\" message until then.",
+      "_help": "ca-forms ids (forms.conversionadvantage.com/f/<id>) per lead group: sales, finance, tradein, service, parts, general. The tmf-forms add-on passes the sends to ca-forms. A group left empty shows the \"call or WhatsApp us\" message.",
       "endpoints": {
-        "sales": "",
-        "finance": "",
-        "tradein": "",
-        "service": "",
-        "parts": "",
-        "general": ""
+        "sales": "tybkji9ezq",
+        "finance": "yqn397p7uf",
+        "tradein": "9e6zbaunyz",
+        "service": "a96s7kvuc3",
+        "parts": "vbu9w3cppw",
+        "general": "9hjt5rmrrd"
       },
       "uploads": false,
       "text": {
@@ -1910,7 +1920,7 @@ main{padding-block:0 64px}
         "#service"
       ],
       [
-        "Team",
+        "Departments",
         "#team"
       ],
       [
@@ -1979,8 +1989,8 @@ main{padding-block:0 64px}
       ]
     },
     "team": {
-      "title": "Meet the team",
-      "intro": "Four departments under one roof in Tzaneen.",
+      "title": "Our departments",
+      "intro": "New and used vehicles, service and finance under one roof in Tzaneen.",
       "people": [],
       "_help": "Team tiles (client add-on, script id=\"tmf-team\"). people is empty on purpose: the client asked (11 Dec 2026) for no salesperson contact details on the site. Each tile: title, who, text, cta + form (opens that form) or soon (a \"coming soon\" label), image, focus.",
       "tiles": [
@@ -1991,16 +2001,16 @@ main{padding-block:0 64px}
           "cta": "Send an enquiry",
           "form": "contact",
           "pri": true,
-          "image": "site/hero-sonet",
-          "focus": "52% 50%"
+          "image": "site/team-new",
+          "focus": "50% 50%"
         },
         {
           "title": "Used vehicles",
           "who": "Ronnie, Sales Manager",
           "text": "Pre-owned stock is on its way to the site.",
           "soon": "Coming soon",
-          "image": "site/hero-tasman",
-          "focus": "72% 50%"
+          "image": "site/team-used",
+          "focus": "50% 50%"
         },
         {
           "title": "Service",
@@ -2009,7 +2019,7 @@ main{padding-block:0 64px}
           "cta": "Book a service",
           "form": "service",
           "image": "site/svc-service",
-          "focus": "60% 30%"
+          "focus": "50% 50%"
         },
         {
           "title": "Finance",
@@ -2017,8 +2027,8 @@ main{padding-block:0 64px}
           "text": "Apply before you visit.",
           "cta": "Apply for finance",
           "form": "finance",
-          "image": "site/svc-finance",
-          "focus": "50% 60%"
+          "image": "site/team-finance",
+          "focus": "50% 50%"
         }
       ]
     },
@@ -2906,6 +2916,27 @@ addEventListener('DOMContentLoaded', function(){
     sec.hidden = false;
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else setTimeout(place, 0);
+})();
+</script>
+<script id="tmf-forms">
+/* ================= client add-on: Tzaneen Multi Franchise, form handler (per build; not part of the base) =================
+   14 Dec 2026. Conversion Advantage's own form handler (ca-forms, forms.conversionadvantage.com) takes the same kind of
+   submission as Formspree at the same /f/<id> address shape. The base sends every form to formspree.io/f/<id>, with the id
+   from settings.forms.endpoints; this passes those sends to ca-forms instead, so the ids in the site data are ca-forms ids.
+   ca-forms answers {ok:true} or {ok:false,error}; a "not ok" answer is handed back as a failed send, so the visitor never
+   sees a thank-you for an enquiry that was not accepted. Nothing in the base is changed. */
+(function(){
+  var FROM = 'https://formspree.io/f/', TO = 'https://forms.conversionadvantage.com/f/', orig = window.fetch;
+  if (!orig) return;
+  window.fetch = function(url, opts){
+    if (typeof url !== 'string' || url.indexOf(FROM) !== 0) return orig.apply(this, arguments);
+    return orig.call(window, TO + url.slice(FROM.length), opts).then(function(res){
+      return res.clone().json().then(function(out){
+        if (out && out.ok === false && res.ok) return new Response(JSON.stringify(out), {status: 422, headers: {'Content-Type': 'application/json'}});
+        return res;
+      }, function(){ return res; });
+    });
+  };
 })();
 </script>
 <script>
