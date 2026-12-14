@@ -2780,6 +2780,9 @@ addEventListener('DOMContentLoaded', function(){
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var MAP = window.__CA_IMGMAP || {};
   var img = function(k, ext){ return MAP[k] || ('img/' + k + (ext || '.jpg')); };
+  /* 14 Dec 2026: on the live (Cloudflare) build the photo sizes are in img/r (window.__CA_RESP); img/m is not published there */
+  var RESP = window.__CA_RESP || {};
+  var rset = function(k, fallback){ var r = RESP[k]; return r && r[1] && r[1].length ? r[1].map(function(w){ return 'img/r/' + k + '.' + r[0] + '.' + w + '.webp ' + w + 'w'; }).join(', ') : fallback; };
   var rand = function(n){ return 'R\u00a0' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
   var rand2 = function(n){ var p = Number(n).toFixed(2).split('.'); return 'R\u00a0' + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + p[1]; };
   var items = S.items.filter(function(it){ return V[it.vehicle]; });
@@ -2812,7 +2815,7 @@ addEventListener('DOMContentLoaded', function(){
 
   var spec = (S.specials || []).filter(function(x){ return V[x.vehicle] && x.image; }).map(function(x){
     return '<article class="kx-sp">' +
-      '<img src="' + esc(img(x.image)) + '" srcset="' + esc(MAP[x.image] ? img(x.image) : 'img/m/site/' + x.image + '.webp 900w, img/' + x.image + '.jpg 2000w') + '" sizes="(max-width:767px) 100vw, 50vw" alt="" loading="lazy" style="object-position:' + esc(x.focus || '50% 50%') + ';--fm:' + esc(x.focusM || x.focus || '50% 50%') + '">' +
+      '<img src="' + esc(img(x.image)) + '" srcset="' + esc(MAP[x.image] ? img(x.image) : rset(x.image, 'img/m/site/' + x.image + '.webp 900w, img/' + x.image + '.jpg 2000w')) + '" sizes="(max-width:767px) 100vw, 50vw" alt="" loading="lazy" style="object-position:' + esc(x.focus || '50% 50%') + ';--fm:' + esc(x.focusM || x.focus || '50% 50%') + '">' +
       '<div class="kx-sp-tx"><span class="kx-tag">' + esc(x.tag || 'Special') + '</span><h3>' + esc(x.title) + '</h3>' + (x.sub ? '<p>' + esc(x.sub) + '</p>' : '') +
         (x.headline ? '<p class="kx-fig"><small>' + esc(x.note || '') + '</small><b class="num">' + esc(x.headline) + '</b></p>' : '') +
         '<div class="kx-acts"><button class="pg-btn pri" data-spot="' + esc(x.vehicle) + '">View offer</button><button class="pg-btn" data-pgform="testdrive">Book a test drive</button></div>' +
@@ -2883,7 +2886,10 @@ addEventListener('DOMContentLoaded', function(){
   var T = (DATA.page || {}).team; if (!T || !(T.tiles || []).length) return;
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var MAP = window.__CA_IMGMAP || {};
-  var pic = function(k){ return MAP[k] ? '<img loading="lazy" alt="" src="' + esc(MAP[k]) + '"' : '<img loading="lazy" alt="" src="img/' + esc(k) + '.jpg" srcset="img/m/site/' + esc(k) + '.webp 900w, img/' + esc(k) + '.jpg 2000w" sizes="(max-width:767px) 80vw, (max-width:1099px) 50vw, 25vw"'; };
+  /* 14 Dec 2026: on the live (Cloudflare) build the photo sizes are in img/r (window.__CA_RESP); img/m is not published there */
+  var RESP = window.__CA_RESP || {};
+  var rset = function(k, fallback){ var r = RESP[k]; return r && r[1] && r[1].length ? r[1].map(function(w){ return 'img/r/' + k + '.' + r[0] + '.' + w + '.webp ' + w + 'w'; }).join(', ') : fallback; };
+  var pic = function(k){ return MAP[k] ? '<img loading="lazy" alt="" src="' + esc(MAP[k]) + '"' : '<img loading="lazy" alt="" src="img/' + esc(k) + '.jpg" srcset="' + esc(rset(k, 'img/m/site/' + k + '.webp 900w, img/' + k + '.jpg 2000w')) + '" sizes="(max-width:767px) 80vw, (max-width:1099px) 50vw, 25vw"'; };
   var sec = document.createElement('section');
   sec.className = 'pg-team'; sec.id = 'team'; sec.setAttribute('aria-labelledby', 'h-team'); sec.hidden = true;
   sec.innerHTML = '<div class="pg-head"><h2 id="h-team">' + esc(T.title || 'Our team') + '</h2>' + (T.intro ? '<p>' + esc(T.intro) + '</p>' : '') + '</div>' +
