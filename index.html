@@ -1381,6 +1381,30 @@ main{padding-block:0 64px}
 .foot{background:#eceae4}
 
 
+/* ---------- team tiles, 14 Dec 2026 (markup from the tmf-team add-on script) ---------- */
+.tmt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin:clamp(18px,2vw,28px) var(--gutter) 0}
+.tmt-tile{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-card);min-height:clamp(340px,27vw,420px);display:flex;align-items:flex-end;background:var(--kia);color:#fff}
+.tmt-tile img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.tmt-tile:hover img{transform:scale(1.05)}
+.tmt-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,20,31,0) 28%,rgba(5,20,31,.72) 60%,rgba(5,20,31,.96) 100%)}
+.tmt-tx{padding:clamp(18px,1.7vw,26px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
+.tmt-tx h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.05;font-size:clamp(24px,2vw,30px);margin:0;color:#fff}
+.tmt-tx p{margin:0}
+.tmt-who{font-weight:600}
+.tmt-txt{font-size:14px;opacity:.86}
+.tmt-tx .pg-btn,.tmt-soon{margin-top:10px;height:44px;padding:0 20px;font-size:14px}
+.tmt-tx .pg-btn{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}
+.tmt-tx .pg-btn:hover{background:#fff;color:var(--kia);border-color:#fff}
+.tmt-tx .pg-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.tmt-tx .pg-btn.pri:hover{background:#fff;border-color:#fff;color:var(--kia)}
+.tmt-soon{display:inline-flex;align-items:center;border-radius:999px;border:1px dashed rgba(255,255,255,.5);font-weight:600;opacity:.85}
+@media (max-width:1099px){.tmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  .tmt-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-inline:0;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);overscroll-behavior-x:contain}
+  .tmt-grid::-webkit-scrollbar{display:none}
+  .tmt-tile{flex:0 0 80%;scroll-snap-align:start;min-height:380px}
+}
+@media (prefers-reduced-motion:reduce){.tmt-tile img{transition:none}.tmt-tile:hover img{transform:none}}
 /* ---------- third build, 4 Dec 2026: Kia showroom banner (markup from the tmf-showroom add-on script) ---------- */
 :root{--kia:#05141f;--sec:clamp(80px,8.5vw,150px)}
 .kx{background:var(--bg);position:relative;z-index:0;isolation:isolate;overflow:hidden;scroll-margin-top:0}   /* own layer: keeps the showroom under the header so the menu is clickable at the top of the page */
@@ -1956,37 +1980,45 @@ main{padding-block:0 64px}
     },
     "team": {
       "title": "Meet the team",
-      "intro": "Six sales executives, one WhatsApp away.",
-      "people": [
+      "intro": "Four departments under one roof in Tzaneen.",
+      "people": [],
+      "_help": "Team tiles (client add-on, script id=\"tmf-team\"). people is empty on purpose: the client asked (11 Dec 2026) for no salesperson contact details on the site. Each tile: title, who, text, cta + form (opens that form) or soon (a \"coming soon\" label), image, focus.",
+      "tiles": [
         {
-          "name": "Hezekiel Letsoala",
-          "role": "Sales Executive",
-          "whatsapp": "27824745354"
+          "title": "New vehicles",
+          "who": "Jerry Mogashoa, Sales Manager",
+          "text": "Enquiries, test drives and trade-ins.",
+          "cta": "Send an enquiry",
+          "form": "contact",
+          "pri": true,
+          "image": "site/hero-sonet",
+          "focus": "52% 50%"
         },
         {
-          "name": "Patience Khoza",
-          "role": "Sales Executive",
-          "whatsapp": "27720492884"
+          "title": "Used vehicles",
+          "who": "Ronnie, Sales Manager",
+          "text": "Pre-owned stock is on its way to the site.",
+          "soon": "Coming soon",
+          "image": "site/hero-tasman",
+          "focus": "72% 50%"
         },
         {
-          "name": "Winnie Sambo",
-          "role": "Sales Executive",
-          "whatsapp": "27718818005"
+          "title": "Service",
+          "who": "Workshop team",
+          "text": "Book your Kia in with our workshop.",
+          "cta": "Book a service",
+          "form": "service",
+          "image": "site/svc-service",
+          "focus": "60% 30%"
         },
         {
-          "name": "Piet Chauke",
-          "role": "Sales Executive",
-          "whatsapp": "27631543273"
-        },
-        {
-          "name": "Golden Ngobeni",
-          "role": "Sales Executive",
-          "whatsapp": "27773736617"
-        },
-        {
-          "name": "Lucia Ngobeni",
-          "role": "Sales Executive",
-          "whatsapp": "27730255743"
+          "title": "Finance",
+          "who": "Finance office",
+          "text": "Apply before you visit.",
+          "cta": "Apply for finance",
+          "form": "finance",
+          "image": "site/svc-finance",
+          "focus": "50% 60%"
         }
       ]
     },
@@ -2837,6 +2869,37 @@ addEventListener('DOMContentLoaded', function(){
   if (still) root.classList.add('still');
   addEventListener('resize', layout); layout();
   requestAnimationFrame(function(){ root.classList.add('ready'); });
+})();
+</script>
+<script id="tmf-team">
+/* ================= client add-on: Tzaneen Multi Franchise, team tiles (per build; not part of the base) =================
+   14 Dec 2026. The client asked for no salesperson contact details on the site and all leads to the Sales Manager,
+   so page.team.people is empty (the base then draws no team section) and this draws department tiles from page.team.tiles.
+   The section is built BEFORE the main script runs, so the base wires its [data-pgform] buttons itself, then it is
+   moved to sit after the service section once the page has been drawn. Nothing in the base is changed. */
+(function(){
+  if (window.__CA_CARPAGE) return;
+  var DATA; try { DATA = JSON.parse(document.getElementById('site-data').textContent); } catch(e) { return; }
+  var T = (DATA.page || {}).team; if (!T || !(T.tiles || []).length) return;
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var MAP = window.__CA_IMGMAP || {};
+  var pic = function(k){ return MAP[k] ? '<img loading="lazy" alt="" src="' + esc(MAP[k]) + '"' : '<img loading="lazy" alt="" src="img/' + esc(k) + '.jpg" srcset="img/m/site/' + esc(k) + '.webp 900w, img/' + esc(k) + '.jpg 2000w" sizes="(max-width:767px) 80vw, (max-width:1099px) 50vw, 25vw"'; };
+  var sec = document.createElement('section');
+  sec.className = 'pg-team'; sec.id = 'team'; sec.setAttribute('aria-labelledby', 'h-team'); sec.hidden = true;
+  sec.innerHTML = '<div class="pg-head"><h2 id="h-team">' + esc(T.title || 'Our team') + '</h2>' + (T.intro ? '<p>' + esc(T.intro) + '</p>' : '') + '</div>' +
+    '<div class="tmt-grid">' + T.tiles.map(function(x){
+      return '<article class="tmt-tile">' + (x.image ? pic(x.image) + ' style="object-position:' + esc(x.focus || '50% 50%') + '">' : '') +
+        '<div class="tmt-tx"><h3>' + esc(x.title) + '</h3>' + (x.who ? '<p class="tmt-who">' + esc(x.who) + '</p>' : '') + (x.text ? '<p class="tmt-txt">' + esc(x.text) + '</p>' : '') +
+        (x.form && x.cta ? '<button class="pg-btn' + (x.pri ? ' pri' : '') + '" data-pgform="' + esc(x.form) + '">' + esc(x.cta) + '</button>' : x.soon ? '<span class="tmt-soon">' + esc(x.soon) + '</span>' : '') +
+        '</div></article>'; }).join('') + '</div>';
+  document.body.appendChild(sec);
+  var place = function(){
+    var after = document.getElementById('service') || document.getElementById('specials');
+    var before = document.getElementById('about') || document.getElementById('visit');
+    if (after) after.insertAdjacentElement('afterend', sec); else if (before) before.insertAdjacentElement('beforebegin', sec);
+    sec.hidden = false;
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else setTimeout(place, 0);
 })();
 </script>
 <script>
